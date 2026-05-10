@@ -1,17 +1,21 @@
 {
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/node": "^20.14.0",
     "hardhat": "^2.22.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.5.2"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
     "@swisstronik/utils": "^1.3.0",
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.0",
+    "telegraf": "^4.16.0"
   },
   "name": "swisstronik",
-  "description": "link : [gas](https://www.swisstronik.com/testnet2/dashboard)",
-  "version": "1.0.0",
+  "description": "Swisstronik Smart Contract + AI Telegram Bot Agent",
+  "version": "2.0.0",
   "main": "index.js",
   "directories": {
     "test": "test"
@@ -21,9 +25,13 @@
     "deploy": "npx hardhat run scripts/deploy.ts --network swisstronik",
     "get-message": "npx hardhat run scripts/getMessage.ts --network swisstronik",
     "set-message": "npx hardhat run scripts/setMessage.ts --network swisstronik",
-    "compile": "npx hardhat compile"
+    "compile": "npx hardhat compile",
+    "bot": "ts-node bot/index.ts",
+    "bot:dev": "npx nodemon --exec ts-node bot/index.ts --watch bot/",
+    "bot:compile": "tsc -p bot/tsconfig.json",
+    "copy-contract": "cp bot/contracts/ERC20Token.sol contracts/MintableToken.sol"
   },
-  "keywords": [],
+  "keywords": ["swisstronik", "telegram-bot", "ai-agent", "claude", "blockchain"],
   "author": "",
   "license": "ISC"
 }
